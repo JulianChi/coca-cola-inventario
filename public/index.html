@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Sistema académico de inventario de Coca-Cola con catálogo, movimientos, reabastecimiento, EOQ y MER.">
+  <meta name="theme-color" content="#d31323">
+  <title>Coca-Cola · Inventario de tienda</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar a contenido</a>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <a class="brand" href="#resumen" aria-label="Coca-Cola, ir al resumen">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10h18l-2 9H5L3 10Zm4 0 4-6m6 6-4-6m-4 9 1 3m4-3-1 3"/></svg></span>
+        <span><strong>Coca-Cola</strong><small>Inventario de tienda</small></span>
+      </a>
+      <div class="nav-label">Operación diaria</div>
+      <nav id="navigation" aria-label="Módulos del inventario"></nav>
+      <div class="sidebar-end">
+        <div class="course"><span>T4</span><div><strong>Investigación de Operaciones</strong><small>Teoría de inventarios</small></div></div>
+        <p>Proyecto académico independiente.<br>Datos de ejemplo en MXN.</p>
+        <div class="profile"><span class="avatar">JE</span><div><strong>Julián Eduardo</strong><small>ISC · 3A</small></div></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <button id="menu-toggle" class="icon-button mobile-menu" type="button" aria-label="Mostrar menú" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="crumb">Mi tienda <span aria-hidden="true">›</span> <strong id="module-name">Resumen</strong></div>
+        <div class="top-actions">
+          <span id="connection" class="connection"><i aria-hidden="true"></i> Base de datos en línea</span>
+          <button id="refresh" class="icon-button" type="button" title="Actualizar datos" aria-label="Actualizar datos"></button>
+          <span class="avatar" aria-hidden="true">JE</span>
+        </div>
+      </header>
+      <main id="contenido" tabindex="-1"></main>
+      <footer class="footer"><span>Coca-Cola · Inventario de tienda</span><span>Proyecto académico · Tema 4 · Todos los importes en MXN</span></footer>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="form-dialog" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>
