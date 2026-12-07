@@ -2,7 +2,7 @@
 
 Proyecto académico de Investigación de Operaciones, Tema 4 · Teoría de inventarios. Ingeniería en Sistemas Computacionales, ISC-3A. Julián Eduardo Chi Chable.
 
-[Ir al sistema publicado](https://coca-cola-inventario-io.workspace-352677.chatgpt.site)
+[Ir al sistema publicado](https://julianchi.github.io/coca-cola-inventario/)
 
 ## Operación
 
@@ -12,7 +12,7 @@ Proyecto académico de Investigación de Operaciones, Tema 4 · Teoría de inven
 - **Reabastecimiento** calcula el punto de reorden y el lote económico, pedidos promedio, intervalo y costo relevante anual.
 - **Manual y modelo MER** incluye la guía, las relaciones entre entidades y el [manual ilustrado en PDF](public/Manual_y_MER_CocaCola.pdf).
 
-Cada navegador tiene un inventario de trabajo independiente que persiste en la base de datos. Los datos de demostración son ficticios. El cálculo EOQ orienta compras y no altera la existencia.
+Cada navegador tiene un inventario de trabajo independiente que persiste en la base de datos. GitHub Pages publica la interfaz y esta se conecta a la API del proyecto, alojada en ChatGPT Sites con Cloudflare D1. Los datos de demostración son ficticios. El cálculo EOQ orienta compras y no altera la existencia.
 
 ## Ejecutar en local
 
