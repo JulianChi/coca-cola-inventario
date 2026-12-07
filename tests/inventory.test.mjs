@@ -103,3 +103,37 @@ test('EOQ monetario, punto de reorden y datos CSV', () => {
   assert.ok(exported.includes('"\' =FÓRMULA()"'));
   assert.ok(exported.includes('"-2","Comilla "" interna"'));
 });
+
+test('GitHub Pages guarda operaciones con su sesión y acepta solo su origen', async t => {
+  const DB = localDatabase(':memory:');
+  t.after(() => DB.close());
+  const env = { DB };
+  const pagesOrigin = 'https://julianchi.github.io';
+  const url = origin + '/api/pages/inventory';
+  const get = headers => worker.fetch(new Request(url, { headers }), env);
+  const preflight = await worker.fetch(new Request(url, {
+    method: 'OPTIONS',
+    headers: { Origin: pagesOrigin, 'Access-Control-Request-Method': 'POST' },
+  }), env);
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get('Access-Control-Allow-Origin'), pagesOrigin);
+  assert.equal((await get({Origin:'https://otra.example'})).status, 403);
+  const first = await get({Origin:pagesOrigin});
+  assert.equal(first.status, 200);
+  const token = first.headers.get('X-Inventory-Session');
+  assert.match(token, /^[a-f0-9]{32}$/);
+  assert.equal(first.headers.get('Set-Cookie'), null);
+  assert.equal(first.headers.get('Access-Control-Expose-Headers'), 'X-Inventory-Session');
+  const session = {Origin:pagesOrigin, Authorization:'Bearer ' + token};
+  const seed = await worker.fetch(new Request(url, {
+    method:'POST', headers:{...session, 'Content-Type':'application/json'},
+    body:JSON.stringify({action:'seed'}),
+  }),env);
+  assert.equal(seed.status, 200);
+  const next = await get(session);
+  assert.equal(next.headers.get('X-Inventory-Session'), null);
+  assert.equal((await next.json()).products.length, 8);
+  assert.equal((await (await get({Origin:pagesOrigin})).json()).products.length, 0);
+  const direct = await worker.fetch(new Request(origin + '/api/inventory', { headers: { Cookie:'cc_inventario=' + token } }), env);
+  assert.equal((await direct.json()).products.length, 0);
+});
