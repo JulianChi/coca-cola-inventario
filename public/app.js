@@ -1,4 +1,5 @@
 import { csv, eoq, INACTIVE_MESSAGE, needsRestock, reorderPoint } from './calculations.js';
+import { inventoryRequest } from './inventory-api.js';
 
 const modules = {
   resumen: ['Resumen', 'dashboard'], productos: ['Productos', 'box'], movimientos: ['Movimientos', 'moves'],
@@ -84,9 +85,7 @@ async function refreshInventory(announce) {
   $('refresh').disabled = true;
   $('connection').classList.remove('offline');
   try {
-    const response = await fetch('/api/inventory', {cache:'no-store'});
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error);
+    const data = await inventoryRequest();
     state.data = data;
     if (state.products.filter !== 'todos' && state.products.filter !== 'bajo' &&
       !data.categories.some(record => record.id === state.products.filter)) state.products.filter = 'todos';
@@ -460,9 +459,7 @@ async function save(data) {
   if (submit) { submit.disabled = true; submit.textContent = 'Guardando…'; }
   if (seedButton && !form) { seedButton.disabled = true; seedButton.textContent = 'Cargando…'; }
   try {
-    const response = await fetch('/api/inventory',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-    const reply = await response.json();
-    if (!response.ok) throw new Error(reply.error);
+    const reply = await inventoryRequest(data);
     if (dialog.open) dialog.close();
     if (refreshing) await refreshing;
     await loadData();
